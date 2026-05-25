@@ -57,6 +57,17 @@ However, **in a real production system**, I would implement sensible module sepa
 ### 4. Structured Logging
 
 JSON-formatted structured logging is implemented. This makes it significantly easier to integrate with observability tools like Datadog, ELK, or CloudWatch, allowing us to query exact properties (e.g., `status`, `sop_matched`, `enquiry_id`).
+## Product & Domain Understanding: SOPs
+
+To ensure this backend isn't just technically sound but also solves the core business problem for SMBs, I implemented a robust **Standard Operating Procedure (SOP)** matching system. 
+
+In the context of Closira, an SOP acts as the automated "playbook" for routing and responding to common customer intents without needing a human receptionist. The async background task currently triages incoming messages into the following categories:
+
+- **Booking SOP:** Identifies intents related to scheduling (keywords: *book, appointment*) and responds with a calendar link.
+- **Pricing SOP:** Identifies intents related to cost (keywords: *price, cost*) and provides standard pricing tiers.
+- **Complaint SOP (De-escalation):** Identifies frustrated customers (keywords: *angry, complain, manager*) and issues an immediate apology to de-escalate the situation.
+- **After-Hours SOP:** Identifies availability questions (keywords: *hours, time*) and informs the customer of operating hours.
+- **System Escalation (Edge Cases):** If a message intent is completely unknown or complex, the system safely defaults to an `escalated` status. This guarantees that unhandled edge cases are immediately flagged for human intervention rather than getting stuck in an automated loop
 
 ## API Testing
 
