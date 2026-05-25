@@ -1,0 +1,36 @@
+### 1. Health Check
+GET http://localhost:8000/health
+
+### 2. Create Enquiry
+# Note: This returns a job_id. Copy it to use in the subsequent requests.
+POST http://localhost:8000/enquiry
+Content-Type: application/json
+
+{
+    "customer_name": "Jane Doe",
+    "channel": "whatsapp",
+    "message": "I would like to know your pricing."
+}
+
+### 3. Schedule Follow-up
+# IMPORTANT: Replace "enq_..." with your actual job_id from the previous request
+@enquiry_id = enq_YOUR_ID_HERE
+
+POST http://localhost:8000/enquiry/{{enquiry_id}}/follow-up
+Content-Type: application/json
+
+{
+    "delay_minutes": 60,
+    "message_template": "Just checking in!"
+}
+
+### 4. Escalate Enquiry
+POST http://localhost:8000/enquiry/{{enquiry_id}}/escalate
+Content-Type: application/json
+
+{
+    "reason": "Customer requested human interaction."
+}
+
+### 5. Get History
+GET http://localhost:8000/enquiry/{{enquiry_id}}/history
